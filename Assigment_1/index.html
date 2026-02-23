@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hackathon in4it</title>
+    <link rel="stylesheet" href="index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <img src="src/top_bar.png" alt="Search bar" class="bar" />
+      <div class="header-inner">
+        <img src="src/main_logo.png" alt="Logo" class="logo" />
+
+        <div class="logo-text">
+          HACKATHON in4iT
+          <span>Ed. a II-a: 20 - 23 iunie 2024</span>
+        </div>
+
+        <nav class="nav">
+          <a href="#" id="blue-button">HOME</a>
+          <div class="small-detail"></div>
+          <a href="#">ÎNSCRIERE</a>
+          <div class="small-detail"></div>
+          <a href="#reg">REGULAMENT</a>
+          <div class="small-detail"></div>
+          <a href="https://www.facebook.com" target="_blank" class="fb-icon">
+            <img src="src/fb.png" alt="Facebook" />
+          </a>
+        </nav>
+
+        <div class="mobile-menu"><img src="src/menu.svg" alt="" /></div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="container c0 hero-content">
+        <h1>Digital Future</h1>
+        <p>
+          Ediția a II-a a hackathon-ului
+          <strong class="white">in4it-UAB</strong>
+          , organizat de Universitatea „1 Decembrie 1918” din Alba Iulia, 20-23
+          iunie 2024.
+        </p>
+        <p>
+          Concursul constă în dezvoltarea și prezentarea unor proiecte ce includ
+          aplicații software, focalizate pe tema
+          <strong class="white">digitalizare</strong>
+          .
+        </p>
+        <a href="#" class="btn-primary">ÎNSCRIERE</a>
+      </div>
+    </section>
+
+    <section class="section-orange">
+      <div class="container c1">
+        <h2 id="reg">REGULAMENT PARTICIPARE</h2>
+        <p>
+          Hackathon in4it-UAB se adresează studenților de la orice universitate
+          din țară.
+        </p>
+        <p>
+          Înscrierea poate fi făcută atât individual cât și în echipe de maxim 5
+          persoane, indicând o temă de interes preferată.
+        </p>
+        <p>
+          Fiecare candidat, în momentul înregistrării, garantează că
+          informațiile furnizate împreună sunt adevărate.
+        </p>
+      </div>
+      <div class="divider"></div>
+      <div class="container c2">
+        <h3>CALENDAR</h3>
+        <div>
+          <p>
+            <strong>Perioada de înscriere:</strong>
+            1 feb – 15 martie 2024
+          </p>
+          <p>
+            <strong>Preselecția:</strong>
+            18-22 martie 2024
+          </p>
+          <p>
+            <strong>Afișarea echipelor selectate:</strong>
+            25 martie 2023
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Main Image by DALLE3</span>
+        <img src="src/uab.png" alt="UAB" />
+      </div>
+    </footer>
+  </body>
+  <script>
+    const menuBtn = document.querySelector(".mobile-menu");
+    const nav = document.querySelector(".nav");
+    const body = document.body;
+
+    menuBtn.addEventListener("click", () => {
+      nav.classList.toggle("active");
+      body.classList.toggle("menu-open");
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("active");
+        body.classList.remove("menu-open");
+      });
+    });
+  </script>
+</html>
