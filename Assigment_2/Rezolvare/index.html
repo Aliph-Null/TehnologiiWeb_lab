@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Campus Info Hub</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header id="header"></header>
+
+    <main>
+      <section class="hero">
+        <h1>Campus Info Hub</h1>
+        <p>All campus resources in one place</p>
+      </section>
+
+      <section>
+        <h2>Resurse campus</h2>
+
+        <div class="resource-toolbar">
+          <input
+            id="searchResources"
+            class="search-input"
+            placeholder="Search resources..."
+          />
+
+          <div id="tagFilters" class="tag-filters"></div>
+        </div>
+
+        <div id="resources"></div>
+      </section>
+
+      <section>
+        <h2>Anunturi</h2>
+        <div id="announcements"></div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close" id="modal-close">✕</span>
+
+        <img id="modal-img" />
+
+        <h2 id="modal-title"></h2>
+
+        <p id="modal-description"></p>
+
+        <p id="modal-details"></p>
+      </div>
+    </div>
+
+    <script src="js/modal.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/announcements.js"></script>
+    <img
+      class="footer-wave"
+      src="https://capsule-render.vercel.app/api?type=waving&height=100&color=100:ff3333,50:ff22ff,0:22ffff&section=footer"
+    />
+  </body>
+</html>

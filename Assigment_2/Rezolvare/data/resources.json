@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Biblioteca Centrala",
+    "type": "study",
+    "location": "Cladirea A",
+    "program": "08:00 - 22:00",
+    "tags": ["study", "quiet", "books"]
+  },
+  {
+    "name": "Cantina Studenteasca",
+    "type": "food",
+    "location": "Cladirea B",
+    "program": "10:00 - 20:00",
+    "tags": ["food", "cheap", "students"]
+  },
+  {
+    "name": "Sala Lectura",
+    "type": "study",
+    "location": "Etaj 2",
+    "program": "24/7",
+    "tags": ["study", "silent"]
+  }
+]

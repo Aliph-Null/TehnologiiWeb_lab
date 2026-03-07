@@ -1,0 +1,10 @@
+{
+  "siteName": "Campus Info Hub",
+  "logo": "src/uab.png",
+  "nav": [
+    { "name": "Home", "url": "index.html" },
+    { "name": "Biblioteca", "url": "pages/library.html" },
+    { "name": "Cantina", "url": "pages/cafeteria.html" },
+    { "name": "Evenimente", "url": "pages/events.html" }
+  ]
+}

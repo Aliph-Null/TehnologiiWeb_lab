@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Biblioteca</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <header id="header"></header>
+    <script src="../js/header.js"></script>
+
+    <main class="page">
+      <h1>Biblioteca Campus</h1>
+
+      <nav class="page-nav">
+        <a href="#about">Despre</a>
+        <a href="#schedule">Program</a>
+        <a href="#rules">Reguli</a>
+      </nav>
+
+      <section id="about">
+        <h2>Despre Biblioteca</h2>
+
+        <p>
+          Biblioteca universității oferă spații moderne de studiu, acces la baze
+          de date academice și mii de cărți.
+        </p>
+      </section>
+
+      <section id="schedule">
+        <h2>Program</h2>
+
+        <ul>
+          <li>Luni - Vineri: 08:00 - 22:00</li>
+          <li>Sâmbătă: 10:00 - 18:00</li>
+          <li>Duminică: închis</li>
+        </ul>
+      </section>
+
+      <section id="rules">
+        <h2>Reguli</h2>
+
+        <ul>
+          <li>Păstrați liniștea</li>
+          <li>Nu consumați mâncare în sala de lectură</li>
+          <li>Respectați spațiul comun</li>
+        </ul>
+      </section>
+
+      <a href="#schedule">Jump to schedule</a>
+
+      <p>
+        Website oficial:
+        <a href="https://www.uab.ro" target="_blank">https://www.uab.ro</a>
+      </p>
+    </main>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close" id="modal-close">✕</span>
+
+        <img id="modal-img" />
+
+        <h2 id="modal-title"></h2>
+
+        <p id="modal-description"></p>
+
+        <p id="modal-details"></p>
+      </div>
+    </div>
+
+    <script src="../js/header.js"></script>
+    <script src="../js/modal.js"></script>
+    <img
+      class="footer-wave"
+      src="https://capsule-render.vercel.app/api?type=waving&height=100&color=100:ff3333,50:ff22ff,0:22ffff&section=footer"
+    />
+  </body>
+</html>

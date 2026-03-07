@@ -1,0 +1,18 @@
+[
+{
+"title":"Pasta",
+"price":"18 RON",
+"image":"https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb",
+"description":"Paste cu sos alb.",
+"ingredients":"paste, smantana",
+"allergens":"gluten, lactate"
+},
+{
+"title":"Chicken Pasta",
+"price":"22 RON",
+"image":"https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb",
+"description":"Paste cu pui si sos alb.",
+"ingredients":"paste, pui, smantana",
+"allergens":"gluten, lactate"
+}
+]
