@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Autentificare</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Autentificare</h1>
+      <form id="login-form">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required />
+
+        <label for="password">Parolă:</label>
+        <input type="password" id="password" name="password" required />
+
+        <label>
+          <input type="checkbox" id="remember" />
+          Ține-mă minte
+        </label>
+
+        <button type="submit">Autentificare</button>
+      </form>
+      <p>
+        Nu ai cont?
+        <a href="register.html">Înregistrează-te</a>
+      </p>
+      <div
+        id="message"
+        class="alert-error"
+        style="display: none; margin-top: 10px"
+      ></div>
+      <button><a href="index.html">Înapoi la pagina principală</a></button>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/cookies.js"></script>
+
+    <script>
+      const existingSession = StorageManager.getSession("session");
+
+      if (existingSession) {
+        window.location.href = "dashboard.html";
+      }
+    </script>
+
+    <script>
+      const theme = CookieManager.get("theme") || "light";
+      document.body.classList.add(theme);
+    </script>
+
+    <script>
+      if (!localStorage.getItem("users")) {
+        const defaultUsers = [
+          {
+            id: 1,
+            username: "admin",
+            password: "password",
+            email: "admin@example.com",
+          },
+          {
+            id: 2,
+            username: "student",
+            password: "student123",
+            email: "student@example.com",
+          },
+        ];
+        localStorage.setItem("users", JSON.stringify(defaultUsers));
+      }
+
+      document
+        .getElementById("login-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const username = document.getElementById("username").value.trim();
+          const password = document.getElementById("password").value;
+          const remember = document.getElementById("remember").checked;
+
+          const users = JSON.parse(localStorage.getItem("users") || "[]");
+          const user = users.find(
+            (u) => u.username === username && u.password === password,
+          );
+
+          const msg = document.getElementById("message");
+          if (user) {
+            const sessionId = Math.random().toString(36).substring(2, 12);
+            const loginTime = new Date().toISOString();
+            const sessionData = {
+              userId: user.id,
+              username: user.username,
+              email: user.email,
+              loginTime,
+              sessionId,
+            };
+            StorageManager.setSession("session", JSON.stringify(sessionData));
+            if (remember) {
+              StorageManager.setLocal("rememberedUser", user.username);
+            } else {
+              StorageManager.removeLocal("rememberedUser");
+            }
+
+            window.location.href = "dashboard.html";
+          } else {
+            msg.textContent = "Username sau parolă incorecte!";
+            msg.style.display = "block";
+          }
+        });
+    </script>
+  </body>
+</html>

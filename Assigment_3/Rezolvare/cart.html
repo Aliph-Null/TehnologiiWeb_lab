@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Coș de Cumpărături</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Coș de Cumpărături</h1>
+
+      <form id="add-product-form">
+        <label for="product">Produs:</label>
+        <select id="product" required>
+          <option value="laptop">Laptop</option>
+          <option value="telefon">Telefon</option>
+          <option value="tableta">Tabletă</option>
+          <option value="casti">Căști</option>
+        </select>
+
+        <label for="quantity">Cantitate:</label>
+        <input
+          type="number"
+          id="quantity"
+          min="1"
+          max="10"
+          value="1"
+          required
+        />
+
+        <button type="submit">Adaugă în Coș</button>
+      </form>
+
+      <h2>Produse în Coș</h2>
+      <table id="cart-table" border="1">
+        <thead>
+          <tr>
+            <th>Produs</th>
+            <th>Cantitate</th>
+            <th>Preț</th>
+            <th>Acțiuni</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p>
+        <strong>Total:</strong>
+        <span id="total">0</span>
+        RON
+      </p>
+      <button id="clear-cart" class="btn-danger">Golește Coșul</button>
+      <button><a href="index.html">Înapoi la pagina principală</a></button>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/cookies.js"></script>
+    <script>
+      const theme = CookieManager.get("theme") || "light";
+      document.body.classList.add(theme);
+    </script>
+    <script>
+      const sessionDataRaw = StorageManager.getSession("session");
+      if (!sessionDataRaw) {
+        window.location.href = "login.html";
+      }
+
+      const products = {
+        laptop: { name: "Laptop", price: 2500 },
+        telefon: { name: "Telefon", price: 1200 },
+        tableta: { name: "Tabletă", price: 800 },
+        casti: { name: "Căști", price: 150 },
+      };
+
+      function getCart() {
+        return JSON.parse(StorageManager.getSession("cart") || "{}");
+      }
+
+      function saveCart(cart) {
+        StorageManager.setSession("cart", JSON.stringify(cart));
+      }
+
+      function renderCart() {
+        const cart = getCart();
+        const tbody = document.querySelector("#cart-table tbody");
+        tbody.innerHTML = "";
+        let total = 0;
+        for (const [key, qty] of Object.entries(cart)) {
+          const price = products[key].price * qty;
+          total += price;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+                    <td>${products[key].name}</td>
+                    <td>${qty}</td>
+                    <td>${price}</td>
+                    <td><button class="btn-danger" onclick="removeFromCart('${key}')">Șterge</button></td>
+                `;
+          tbody.appendChild(tr);
+        }
+        document.getElementById("total").textContent = total;
+      }
+
+      function removeFromCart(key) {
+        const cart = getCart();
+        delete cart[key];
+        saveCart(cart);
+        renderCart();
+      }
+
+      document
+        .getElementById("add-product-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const productKey = document.getElementById("product").value;
+          const quantity = parseInt(document.getElementById("quantity").value);
+          const cart = getCart();
+          cart[productKey] = (cart[productKey] || 0) + quantity;
+          saveCart(cart);
+          renderCart();
+        });
+
+      document.getElementById("clear-cart").addEventListener("click", () => {
+        if (confirm("Sigur dorești să golești coșul?")) {
+          saveCart({});
+          renderCart();
+        }
+      });
+
+      renderCart();
+    </script>
+  </body>
+</html>

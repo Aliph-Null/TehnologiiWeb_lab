@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Dashboard Utilizator</h1>
+
+      <div id="session-info">
+        <p>
+          <strong>ID Sesiune:</strong>
+          <span id="sessionId"></span>
+        </p>
+        <p>
+          <strong>Username:</strong>
+          <span id="username"></span>
+        </p>
+        <p>
+          <strong>Email:</strong>
+          <span id="email"></span>
+        </p>
+        <p>
+          <strong>Ora autentificării:</strong>
+          <span id="loginTime"></span>
+        </p>
+        <p>
+          <strong>Durata sesiunii:</strong>
+          <span id="duration"></span>
+        </p>
+      </div>
+
+      <h2>Date brute sessionStorage (debug)</h2>
+      <pre id="raw-session"></pre>
+
+      <button id="logout" class="btn-danger">Deconectare</button>
+      <a href="cart.html">Deschide Coș de Cumpărături</a>
+      <a href="cart.html" target="_blank">
+        Deschide Coș de Cumpărături (tab nou)
+      </a>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/cookies.js"></script>
+    <script>
+      const theme = CookieManager.get("theme") || "light";
+      document.body.classList.add(theme);
+    </script>
+    <script>
+      const sessionDataRaw = StorageManager.getSession("session");
+      if (!sessionDataRaw) {
+        window.location.href = "login.html";
+      }
+      const sessionData = JSON.parse(sessionDataRaw);
+
+      document.getElementById("sessionId").textContent = sessionData.sessionId;
+      document.getElementById("username").textContent = sessionData.username;
+      document.getElementById("email").textContent = sessionData.email;
+      document.getElementById("loginTime").textContent = new Date(
+        sessionData.loginTime,
+      ).toLocaleString();
+      document.getElementById("raw-session").textContent = JSON.stringify(
+        sessionData,
+        null,
+        2,
+      );
+
+      function updateDuration() {
+        const login = new Date(sessionData.loginTime);
+        const now = new Date();
+        const diffMs = now - login;
+        const seconds = Math.floor(diffMs / 1000) % 60;
+        const minutes = Math.floor(diffMs / (1000 * 60)) % 60;
+        const hours = Math.floor(diffMs / (1000 * 60 * 60));
+        document.getElementById("duration").textContent =
+          `${hours}h ${minutes}m ${seconds}s`;
+      }
+      updateDuration();
+      setInterval(updateDuration, 1000);
+
+      document.getElementById("logout").addEventListener("click", () => {
+        sessionStorage.clear();
+        window.location.href = "login.html";
+      });
+    </script>
+  </body>
+</html>

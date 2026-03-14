@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Preferințe Utilizator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Preferințe Utilizator</h1>
+      <form id="preferences-form">
+        <label for="username">Nume utilizator:</label>
+        <input type="text" id="username" name="username" required />
+
+        <label for="theme">Tema:</label>
+        <select id="theme" name="theme">
+          <option value="light">Luminos</option>
+          <option value="dark">Întunecat</option>
+        </select>
+
+        <label for="language">Limba:</label>
+        <select id="language" name="language">
+          <option value="ro">Română</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+
+        <label for="fontSize">Dimensiune font:</label>
+        <select id="fontSize" name="fontSize">
+          <option value="14px">14px</option>
+          <option value="16px">16px</option>
+          <option value="18px">18px</option>
+          <option value="20px">20px</option>
+        </select>
+
+        <button type="submit">Salvează Preferințe</button>
+      </form>
+
+      <div
+        id="message"
+        class="alert-success"
+        style="display: none; margin-top: 10px"
+      ></div>
+    </main>
+
+    <script src="js/cookies.js"></script>
+    <script src="js/storage.js"></script>
+    <script>
+      const currentTheme = CookieManager.get("theme") || "light";
+      document.body.classList.add(currentTheme);
+
+      document.getElementById("username").value =
+        CookieManager.get("username") || "";
+      document.getElementById("theme").value =
+        CookieManager.get("theme") || "light";
+      document.getElementById("language").value =
+        StorageManager.getLocal("language") || "ro";
+      document.getElementById("fontSize").value =
+        StorageManager.getLocal("fontSize") || "16px";
+
+      document
+        .getElementById("preferences-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const username =
+            document.getElementById("username").value.trim() || "Vizitator";
+          const theme = document.getElementById("theme").value;
+          const language = document.getElementById("language").value;
+          const fontSize = document.getElementById("fontSize").value;
+
+          CookieManager.set("username", username, 365);
+          CookieManager.set("theme", theme, 365);
+
+          StorageManager.setLocal("language", language);
+          StorageManager.setLocal("fontSize", fontSize);
+
+          document.body.classList.remove("light", "dark");
+          document.body.classList.add(theme);
+
+          const msg = document.getElementById("message");
+          msg.textContent = "Preferințele au fost salvate cu succes!";
+          msg.style.display = "block";
+
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1500);
+        });
+    </script>
+  </body>
+</html>
